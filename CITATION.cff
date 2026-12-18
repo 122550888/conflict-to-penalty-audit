@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use these experiments, please cite the research software and the accompanying paper when available."
+title: "Conflict-to-Penalty Attribution Audit: Conditional Mechanism Boundaries in Constraint-Block LP/MILP Repair"
+type: software
+authors:
+  - family-names: Chen
+    given-names: Yizhou
+keywords:
+  - constraint repair
+  - mathematical programming
+  - conflict analysis
+  - tree search
+  - reproducibility

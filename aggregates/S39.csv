@@ -1,0 +1,4 @@
+﻿arm,n,mean,median,low,high,accepted,updates,units,reruns,attempts,http200
+OFF,18,13.0000,13.0,13,13,18,189,0,8,288,288
+LW-U,18,9.8889,8.5,7,14,18,156,110,6,288,287
+Writer-blind,18,7.0000,7.0,7,7,18,114,114,6,288,288

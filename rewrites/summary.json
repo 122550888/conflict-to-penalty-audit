@@ -1,0 +1,46 @@
+{
+  "T1": {
+    "switch": 1,
+    "R1_matched_change": 0,
+    "R1_fresh_change": 1,
+    "R2_matched_change": 0,
+    "R2_fresh_change": 1,
+    "R3_matched_change": 0,
+    "R3_fresh_change": 1,
+    "R4_matched_change": 0,
+    "R4_fresh_change": 1
+  },
+  "T2": {
+    "switch": 0,
+    "R1_matched_change": 6,
+    "R1_fresh_change": 6,
+    "R2_matched_change": 0,
+    "R2_fresh_change": 0,
+    "R3_matched_change": 0,
+    "R3_fresh_change": 0,
+    "R4_matched_change": 0,
+    "R4_fresh_change": 0
+  },
+  "T3": {
+    "switch": 1,
+    "R1_matched_change": 6,
+    "R1_fresh_change": 6,
+    "R2_matched_change": 6,
+    "R2_fresh_change": 6,
+    "R3_matched_change": 0,
+    "R3_fresh_change": 1,
+    "R4_matched_change": 0,
+    "R4_fresh_change": 1
+  },
+  "T4": {
+    "switch": 0,
+    "R1_matched_change": 6,
+    "R1_fresh_change": 6,
+    "R2_matched_change": 6,
+    "R2_fresh_change": 6,
+    "R3_matched_change": 6,
+    "R3_fresh_change": 6,
+    "R4_matched_change": 0,
+    "R4_fresh_change": 0
+  }
+}

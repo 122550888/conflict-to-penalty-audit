@@ -1,0 +1,263 @@
+{
+  "results/summary.json": {
+    "acceptance_by_template_and_mode": {
+      "mandatory_inclusion": {
+        "A": {
+          "n": 16,
+          "accepted": 16,
+          "rejected": 0,
+          "no_return": 0
+        },
+        "B": {
+          "n": 16,
+          "accepted": 16,
+          "rejected": 0,
+          "no_return": 0
+        },
+        "C": {
+          "n": 16,
+          "accepted": 16,
+          "rejected": 0,
+          "no_return": 0
+        },
+        "D_NAP": {
+          "n": 16,
+          "accepted": 12,
+          "rejected": 0,
+          "no_return": 4
+        }
+      },
+      "no_inclusion": {
+        "A": {
+          "n": 16,
+          "accepted": 16,
+          "rejected": 0,
+          "no_return": 0
+        },
+        "B": {
+          "n": 16,
+          "accepted": 16,
+          "rejected": 0,
+          "no_return": 0
+        },
+        "C": {
+          "n": 16,
+          "accepted": 8,
+          "rejected": 0,
+          "no_return": 8
+        },
+        "D_NAP": {
+          "n": 16,
+          "accepted": 12,
+          "rejected": 0,
+          "no_return": 4
+        }
+      },
+      "optional_inclusion": {
+        "A": {
+          "n": 16,
+          "accepted": 16,
+          "rejected": 0,
+          "no_return": 0
+        },
+        "B": {
+          "n": 16,
+          "accepted": 16,
+          "rejected": 0,
+          "no_return": 0
+        },
+        "C": {
+          "n": 16,
+          "accepted": 8,
+          "rejected": 0,
+          "no_return": 8
+        },
+        "D_NAP": {
+          "n": 16,
+          "accepted": 11,
+          "rejected": 0,
+          "no_return": 5
+        }
+      }
+    },
+    "matched_C_NAP_penalty_events_checked_on_shared_states": 107
+  },
+  "sensitivity_results/sensitivity_summary.json": {
+    "acceptance_by_template_and_rule": {
+      "mandatory_inclusion": {
+        "nearest": {
+          "n": 16,
+          "accepted": 16,
+          "rejected": 0,
+          "no_return": 0,
+          "mean_first_feasible_attempt": 7,
+          "median_first_feasible_attempt": 7.0
+        },
+        "oldest": {
+          "n": 16,
+          "accepted": 16,
+          "rejected": 0,
+          "no_return": 0,
+          "mean_first_feasible_attempt": 7.5,
+          "median_first_feasible_attempt": 7.5
+        }
+      },
+      "no_inclusion": {
+        "nearest": {
+          "n": 16,
+          "accepted": 8,
+          "rejected": 0,
+          "no_return": 8,
+          "mean_first_feasible_attempt": 4,
+          "median_first_feasible_attempt": 4.0
+        },
+        "oldest": {
+          "n": 16,
+          "accepted": 16,
+          "rejected": 0,
+          "no_return": 0,
+          "mean_first_feasible_attempt": 8,
+          "median_first_feasible_attempt": 8.0
+        }
+      },
+      "optional_inclusion": {
+        "nearest": {
+          "n": 16,
+          "accepted": 8,
+          "rejected": 0,
+          "no_return": 8,
+          "mean_first_feasible_attempt": 4,
+          "median_first_feasible_attempt": 4.0
+        },
+        "oldest": {
+          "n": 16,
+          "accepted": 16,
+          "rejected": 0,
+          "no_return": 0,
+          "mean_first_feasible_attempt": 8,
+          "median_first_feasible_attempt": 8.0
+        }
+      }
+    },
+    "matched_penalty_events_checked": {
+      "nearest": 144,
+      "oldest": 80
+    },
+    "pairs_with_divergence_within_12_attempts": {
+      "nearest": 8,
+      "oldest": 48
+    }
+  },
+  "root_exclusion_results/root_exclusion_summary.json": {
+    "root_excluded_runs": 144,
+    "acceptance_by_template_and_rule": {
+      "mandatory_inclusion": {
+        "hash": {
+          "n": 16,
+          "accepted": 16,
+          "rejected": 0,
+          "no_return": 0
+        },
+        "nearest": {
+          "n": 16,
+          "accepted": 16,
+          "rejected": 0,
+          "no_return": 0
+        },
+        "oldest": {
+          "n": 16,
+          "accepted": 16,
+          "rejected": 0,
+          "no_return": 0
+        }
+      },
+      "no_inclusion": {
+        "hash": {
+          "n": 16,
+          "accepted": 10,
+          "rejected": 0,
+          "no_return": 6
+        },
+        "nearest": {
+          "n": 16,
+          "accepted": 8,
+          "rejected": 0,
+          "no_return": 8
+        },
+        "oldest": {
+          "n": 16,
+          "accepted": 8,
+          "rejected": 0,
+          "no_return": 8
+        }
+      },
+      "optional_inclusion": {
+        "hash": {
+          "n": 16,
+          "accepted": 11,
+          "rejected": 0,
+          "no_return": 5
+        },
+        "nearest": {
+          "n": 16,
+          "accepted": 8,
+          "rejected": 0,
+          "no_return": 8
+        },
+        "oldest": {
+          "n": 16,
+          "accepted": 8,
+          "rejected": 0,
+          "no_return": 8
+        }
+      }
+    },
+    "pairwise_vs_original_rule": {
+      "hash": {
+        "matched_penalty_events": 124,
+        "target_sets_changed": 42,
+        "pairs_with_trajectory_divergence": 32,
+        "acceptance_changes": 10
+      },
+      "nearest": {
+        "matched_penalty_events": 176,
+        "target_sets_changed": 0,
+        "pairs_with_trajectory_divergence": 0,
+        "acceptance_changes": 0
+      },
+      "oldest": {
+        "matched_penalty_events": 80,
+        "target_sets_changed": 80,
+        "pairs_with_trajectory_divergence": 48,
+        "acceptance_changes": 16
+      }
+    },
+    "original_control_vs_LWU": {
+      "hash": {
+        "matched_penalty_events": 107,
+        "target_sets_changed": 60,
+        "pairs_with_trajectory_divergence": 39
+      },
+      "nearest": {
+        "matched_penalty_events": 144,
+        "target_sets_changed": 16,
+        "pairs_with_trajectory_divergence": 8
+      },
+      "oldest": {
+        "matched_penalty_events": 80,
+        "target_sets_changed": 80,
+        "pairs_with_trajectory_divergence": 48
+      }
+    },
+    "original_oldest_root_accounting": {
+      "penalty_events": 288,
+      "root_only_events": 256,
+      "root_penalty_mass": 272.0,
+      "total_penalty_mass": 288.0
+    }
+  },
+  "iis_selection_sensitivity/results/summary.json": {
+    "enumerated_row_order_count": 120,
+    "orders_including_script_correct_capX": 40
+  }
+}
