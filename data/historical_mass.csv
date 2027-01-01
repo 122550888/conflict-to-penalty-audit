@@ -1,0 +1,7 @@
+batch,rule,mass,C_mass,I_mass,unreviewed_mass,R_mass
+A16,LW-U,39,39,0,0,77/2
+A16,active,39,35,0,4,77/2
+A16,path,39,35,0,4,77/2
+P24,LW-U,78,233/3,1/3,0,433/6
+P24,active,78,427/6,1/3,13/2,433/6
+P24,path,78,427/6,1/3,13/2,433/6

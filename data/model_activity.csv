@@ -1,0 +1,16 @@
+stage,group,response_label,responses
+generation,DeepSeek,deepseek-flash,400
+generation,Qwen,qwen4,400
+review,DeepSeek,deepseek-flash,38
+review,Qwen,qwen4,38
+screen_1,DeepSeek,deepseek-flash,40
+screen_1,Qwen,qwen4,40
+screen_2,DeepSeek,deepseek-flash,40
+screen_2,Qwen,qwen4,24
+screen_2,Qwen,qwen4-35b-a3b,16
+repair_6,DeepSeek,deepseek-flash,55
+repair_6,Qwen,qwen4,30
+repair_6,Qwen,qwen4-35b-a3b,26
+repair_24,DeepSeek,deepseek-flash,91
+repair_24,Qwen,qwen4,93
+repair_24,Qwen,qwen4-35b-a3b,30

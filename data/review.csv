@@ -1,0 +1,5 @@
+response_label,discrepancy,candidates,equivalent,passed
+deepseek-flash,0,19,19,16
+deepseek-flash,1,19,4,4
+qwen4,0,19,19,19
+qwen4,1,19,0,0

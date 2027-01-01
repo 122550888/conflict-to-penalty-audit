@@ -1,0 +1,5 @@
+attempts,group,runs,feasible,accepted,calls,reported_tokens
+6,DeepSeek,32,16,0,55,151529
+6,Qwen,32,12,0,56,190121
+24,DeepSeek,12,12,0,91,153367
+24,Qwen,12,8,0,123,299552

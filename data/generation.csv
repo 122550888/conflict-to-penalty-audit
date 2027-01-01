@@ -1,0 +1,5 @@
+response_label,repetition,correct,format,wrong
+deepseek-flash,0,194,1,5
+deepseek-flash,1,194,0,6
+qwen4,0,178,6,16
+qwen4,1,177,8,15
