@@ -1,0 +1,99 @@
+% Standalone vector figure. Run tectonic fig1.tex or pdflatex twice.
+\documentclass[10pt]{article}
+\usepackage{amsmath,amssymb,tikz}
+\DeclareMathSizes{9}{9}{7}{5}
+\DeclareMathSizes{8}{9}{7}{5}
+\pagestyle{empty}
+\newdimen\figwidth \figwidth=372pt
+\newdimen\figheight \figheight=186pt
+\setlength{\paperwidth}{\figwidth}
+\setlength{\paperheight}{\figheight}
+\ifdefined\pdfpagewidth
+  \pdfpagewidth=\figwidth\pdfpageheight=\figheight
+\else
+  \AtBeginDvi{\special{papersize=\the\figwidth,\the\figheight}}
+\fi
+\setlength{\textwidth}{\figwidth}
+\setlength{\textheight}{\figheight}
+\setlength{\oddsidemargin}{-1in}
+\setlength{\topmargin}{-1in}
+\setlength{\headheight}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\footskip}{0pt}
+\setlength{\parindent}{0pt}
+\definecolor{ink}{gray}{0.07}
+\definecolor{mid}{gray}{0.34}
+\definecolor{ghost}{gray}{0.53}
+
+\begin{document}
+\noindent\begin{tikzpicture}[x=1pt,y=-1pt,draw=ink,text=ink,line width=.52pt,
+    >=stealth, every node/.style={inner sep=1.1pt,outer sep=0pt,font=\small},
+    arr/.style={->,line width=.54pt},
+    lab/.style={font=\footnotesize}, note/.style={font=\footnotesize, text=mid},
+    circ/.style={circle,draw=ink,fill=white,minimum size=5.4pt,inner sep=0pt,line width=.73pt},
+    dot/.style={circle,draw=ink,minimum size=4.4pt,inner sep=0pt,line width=.55pt}]
+\path[use as bounding box] (0,0) rectangle (372,186);
+% The node v has an observed conflict and admits further edits.
+\node at (186,9) {$M_0 \xrightarrow{\ \mathcal T_v\ } M_v$};
+\draw (186,17) -- (186,22);
+\draw[arr] (186,22) -| (115.5,32);
+\draw[arr] (186,22) -| (313,32);
+\node at (115.5,40) {Conflict record $o=(I_v,\mathcal T_v)$};
+\node at (313,40) {Legal continuations};
+\draw (115.5,48) -- (115.5,53);
+\draw[arr] (115.5,53) -| (59,63);
+\draw[arr] (115.5,53) -| (172,63);
+\draw[arr] (313,48) -- (313,63);
+% (a) Same evidence, incompatible demands on the only eligible block.
+\begin{scope}[shift={(59,0)}]
+\node at (0,71) {$E(o)=\{b_x\}$};
+\foreach \x/\spec/\block/\cmp/\why in {-29/1/y/=/S,29/2/x/>/FC}{
+  \draw[arr] (0,79) -- (\x,93);
+  \node[lab] at (\x,100) {$F_{S_{\spec}}=\{b_{\block}\}$};
+  \draw[arr] (\x,108) -- (\x,123);
+  \node[anchor=west,note] at (\x+2,115) {\why};
+  \node at (\x,131) {$x_{b_x}\cmp 0$};
+  \draw (\x,139) -- (\x,144) -- (0,144);
+}
+\draw[arr] (0,144) -- (0,152);
+\node at (0,160) {$K(C)=\varnothing$};
+\node at (0,179) {\textbf{(a)}\enspace Attribution};
+\end{scope}
+% (b) Three membership patterns, one per triggered update.
+\begin{scope}[shift={(190,0)}]
+\node at (-18,71) {$J_i$};
+\draw[mid] (-41,82) -- (-41,78) -- (5,78) -- (5,82);
+\foreach \y/\term in {89/A,106/B_{\rm out},123/C_{\rm in}}{
+  \foreach \x in {-34,-18,-2}{\node[dot] at (\x,\y) {};}
+  \draw[arr] (8,\y) -- (23,\y);
+  \node[anchor=west] at (27,\y) {$\term$};
+}
+\node[dot,fill=ink] at (-2,106) {};
+\node[dot,fill=ink] at (-18,123) {};
+\draw[mid] (-41,130) -- (-41,134) -- (-11,134) -- (-11,130);
+\node at (-26,141) {$P_i$};
+\node at (0,160) {$\min W = A+B_{\rm out}$};
+\node at (0,179) {\textbf{(b)}\enspace Allocation};
+\end{scope}
+% (c) First-feasible closure removes the dashed continuation only.
+\begin{scope}[shift={(313,0)}]
+\node[circ] (root) at (0,71) {};
+\node[anchor=west] at (5,71) {$M_v$};
+\node[draw=ink,fill=ink,minimum size=5.5pt,inner sep=0pt] (first) at (-29,100) {};
+\node[circ] (later) at (29,100) {};
+\draw[arr,shorten >=1.5pt] (root) -- (first);
+\draw[arr,shorten >=1pt] (root) -- (later);
+\node[anchor=east] at (-34,100) {$j_0$};
+\draw[ghost,dash pattern=on 2.6pt off 2pt] (first.south) -- (-29,127);
+\draw[line width=.85pt] (-32,112) -- (-26,118) (-32,118) -- (-26,112);
+\node[anchor=west,note] at (-24,115) {closed};
+\draw[ghost] (-29,127) -- (-25,131) -- (-29,135) -- (-33,131) -- cycle;
+\draw[arr] (later) -- (29,125.5);
+\filldraw (29,127) -- (33,131) -- (29,135) -- (25,131) -- cycle;
+\node[anchor=east,text=ghost] at (-35,131) {$t$};
+\node[anchor=west] at (35,131) {$t$};
+\node at (0,160) {$R_B<D_B$};
+\node at (0,179) {\textbf{(c)}\enspace Closure and return};
+\end{scope}
+\end{tikzpicture}\par
+\end{document}

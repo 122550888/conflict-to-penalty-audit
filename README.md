@@ -1,39 +1,41 @@
-# Conflict-to-Penalty Attribution Audit
+# When Solver Conflicts Are Not Blame
 
-Reproduction code and aggregate results for *Conflict-to-Penalty Attribution Audit: Conditional Mechanism Boundaries in Constraint-Block LP/MILP Repair*.
+**Limits of Attribution, Penalty Allocation, and Branch Closure in LP/MILP Repair**
 
-A solver conflict can identify a set of incompatible constraints. Which past edit, if any, should receive a penalty? Does finding a feasible model earlier improve the model returned? This repository tests those questions separately using controlled examples.
+This branch contains code and aggregate results for checking the manuscript's numerical comparisons and rebuilding Figures 1–4. The [main branch](https://github.com/122550888/conflict-to-penalty-audit/tree/main) documents an earlier study with different table numbers and experiments.
 
-## Quick start
+## Start here
 
-Use Python 3.12 with the standard library and assertions enabled. Run from the repository root.
+From this branch's root, run the first check with Python 3.12 and its standard library. The graph enumeration and plotting commands also use the packages in the requirements file.
 
 ```sh
-python verify.py
-python verify.py --full
+python -B verify.py
+python -m pip install -r requirements.txt
+python -B graph_check.py
+python -B rebuild_figures.py --plots-only
 ```
 
-The first command checks SHA-256 digests and selected totals. The second copies only Python code into a temporary directory and regenerates the computational results. Expect the message `Offline reproduction completed.` No external solver, API key, network connection or model service is required.
+To include the argument diagram in Figure 1, install Tectonic or pdfLaTeX with TikZ and run `python -B rebuild_figures.py`. With a populated Tectonic cache, add `--cached` to stay offline. The PDFs are written to `build/`. Font availability may affect layout.
 
-## What the experiments reproduce
+## What to check
 
-| Question | Result in the tested settings | Files |
+| Research question | Inputs | Check |
 |---|---|---|
-| Does registration change under a rewrite? | With matched conflict blocks, LNC preserves all six T1 comparisons. Selecting a fresh IIS changes the conflict blocks once. | [Rewrite study](rewrites/) · [Table 3 counts](rewrites/summary.json) |
-| Which constraints appear in the conflict? | In the five-row test, 40 of 120 deletion orders include the correct scripted edit. | [Sensitivity results](replay/sensitivity/summary.json) |
-| Does search return an accepted model? | OFF and DFS each accept 48/48 frozen returns. Mean-LW accepts 32/48. Mean-Once and Bias-Once each accept 48/48. | [Table 5 counts](replay/controls/out/summary.csv) · [Paired comparisons](replay/controls/out/pair_summary.csv) |
-| Can all faults be repaired before a branch closes? | In 20,531 of 913,581 family–order pairs, the first feasible state is the fully repaired state. | [Repair orders](repair_orders/) · [Table 8 counts](repair_orders/summary.csv) |
+| When does a robust allocation improve the worst-case hit share? | [Graph distribution](data/ecdf.csv) and [paired intervals](data/paired_intervals.csv) | [Graph enumeration](graph_check.py) reconstructs the 1,023 graphs and their 3,535 minimal covers. Figure 2a has 605 gains and 418 ties. |
+| What happens when no conflict survives among active writers? | [Fallback decomposition](data/fallback.csv) | The 145 fallbacks among 216 mixed adaptive updates contribute +9.95 percentage points. The other 71 contribute −0.23. See Table 7 and Supplementary Table S6. |
+| Where is penalty mass lost? | [Public model estimates](data/fig3_estimates.csv) | Check the three loss components, mixed-pool hits and gains at matched cost in Figure 3. |
+| Does finding an acceptable candidate improve the returned answer? | [Both penalty settings](data/controlled.csv), [rates](data/fig4ab_rates.csv), [paired changes](data/fig4c_paired_effects.csv), [restart groups](data/restart_pairs.csv) | Compare Table 10, Figure 4 and Supplementary Table S13. At 12 attempts under L, continuation gains 13 and loses 29 text-selected returns. Restart groups are descriptive. |
 
-These counts describe the constructed cases. They do not estimate production failure rates.
+## How to interpret the data
 
-## How the replay works
+- L splits a charge over eligible writers in one selected conflict. U splits it over all active writers. O applies no penalty. The minimax and two-level rules use U when the active conflict family is empty.
+- A mixed active pool contains both deviating and non-deviating writers. In the fallback table, units count tasks or models. Adaptive gaps weight mixed updates equally. Public-model gaps weight models equally, retaining each model's full mixed-update denominator in both contributions.
+- In Figure 3, A denotes a missing active target, B a target excluded from the selected conflict and C loss from splitting within its pool. The three public interventions change thresholds, coefficients or direction with an adjusted threshold.
+- Found counts runs with any acceptable candidate. First and Text count acceptable returns under two selectors applied to the same stream. Each setting has 240 tasks with three repetitions. The six-attempt results use prefixes of the twelve-attempt searches. Wins and losses for continuation compare it with closure.
+- Rates use percentages. Differences use percentage points. The plotted 95% intervals are supplied estimates. Full resampling details are in the supplementary methods, Sections S6, S8, S9 and S13.
 
-[The generator](replay/sensitivity/generate.py) builds three two-variable LP templates at four scales. Two proposal streams and two row-deletion orders give 48 matched settings. The generator computes local diagnoses and the 144 baseline runs from the model equations. The [search controls](replay/controls/replay.py) vary traversal, penalty recipients and score updates. The full run checks 1,536 row subsets and 2,880 trials, including [coefficient](replay/controls/out/grid.csv) and [seed](replay/controls/out/seeds.csv) comparisons. A separate [selector](replay/controls/check.py) checks the paths against the same diagnoses.
+## Scope
 
-The public checks compare regenerated summaries to saved aggregate results. All per-run traces, diagnostic caches and individual enumeration records are generated locally and discarded after verification. The public checks do not authenticate the archived trajectories that were used in the study.
+The graph check solves a linear program for each graph. The other checks test arithmetic and consistency across published aggregates. The figure scripts render these aggregates. Recomputing the empirical estimates and intervals from individual runs requires the experiment archive accompanying the paper. Its entry points are listed in Supplementary Table S3.
 
-## Online service results
-
-[Table S39](aggregates/S39.csv) covers the 54 retained online runs. [Table S40](aggregates/S40.csv) reports rating coverage and penalty mass. For WB54, 108 of 110 units have matched labels. The table's share is conditional on known labels. The checks validate selected totals only. Individual ratings, raw service logs and the submission archive are excluded.
-
-See [CITATION.cff](CITATION.cff) for software citation metadata.
+This branch excludes individual ratings, service exchanges, task-level search traces, provider identifiers, manuscript files and submission archives.

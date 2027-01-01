@@ -1,0 +1,9 @@
+budget,penalty,branch,runs,found,first,text,restarts
+6,O,close,720,288,111,193,0
+6,O,continue,720,274,111,182,0
+6,L,close,720,104,37,85,0
+6,L,continue,720,194,37,110,0
+12,O,close,720,510,111,372,47
+12,O,continue,720,570,111,351,0
+12,L,close,720,508,82,367,47
+12,L,continue,720,560,82,351,0
